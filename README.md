@@ -1,12 +1,27 @@
-# React + Vite
+#  PayBondhu — Utility Billing App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**PayBondhu** is a modern utility billing platform built with React and Vite. It allows users to manage and pay their bills for essential services like gas, water, and electricity with ease.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tech Stack
 
-## Expanding the ESLint configuration
+- ⚛️ **React** (with Vite)
+- 🔥 **Firebase** (Authentication & Hosting)
+- 🌀 **Tailwind CSS**
+- 🌼 **DaisyUI**
+- 🧭 **React Router DOM**
+- 🎨 **React Icons**
+- 🖱️ Tailwind-compatible button components
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 📦 Features
+
+- 🔐 User registration, login, and forgot password (Firebase Auth)
+- 🔄 Protected routes using `react-router-dom`
+- 🎨 Responsive and clean UI with Tailwind and DaisyUI
+- 💳 View and manage gas, water, and electricity bills
+- 📁 Organized components for scalability
+
+---
