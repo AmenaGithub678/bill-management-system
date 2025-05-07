@@ -1,0 +1,57 @@
+[
+    {
+      "id": 1,
+      "bill_type": "electricity",
+      "icon": "https://i.ibb.co.com/CrF7SzG/electricity.png",
+      "billIcon": "https://i.ibb.co.com/FbHxvg7R/icons8-electricity-64.png",
+      "organization": "DESCO",
+      "amount": 1890,
+      "dueDate": "2025-06-10T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "bill_type": "gas",
+      "icon": "https://i.ibb.co.com/5gv74MyZ/gas.jpg",
+      "billIcon": "https://i.ibb.co.com/fVvsrDBp/icons8-gas-50.png",
+      "organization": "Tista Gas Co.",
+      "amount": 1488,
+      "dueDate": "2025-06-15T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "bill_type": "internet",
+      "icon": "https://i.ibb.co.com/6JDyqp2J/net.png",
+      "billIcon": "https://i.ibb.co.com/Kps96PFn/icons8-internet-50.png",
+      "organization": "BanglaNet",
+      "amount": 1200,
+      "dueDate": "2025-06-12T00:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "bill_type": "water",
+      "icon": "https://i.ibb.co.com/rRhGzVNX/pani.jpg",
+      "billIcon": "https://i.ibb.co.com/x8cgy9YF/icons8-water-40.png",
+      "organization": "WASA",
+      "amount": 800,
+      "dueDate": "2025-06-20T00:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "bill_type": "credit card bill",
+      "icon": "https://i.ibb.co.com/wZ0gPjpY/credit-card.png",
+      "billIcon": "https://i.ibb.co.com/PvrD7MPN/icons8-credit-card-94.png",
+      "organization": "Standard Chartered Bank",
+      "amount": 5700,
+      "dueDate": "2025-06-18T00:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "bill_type": "tuition",
+      "icon": "https://i.ibb.co.com/SDzdVw1G/tutioni.png",
+      "billIcon": "https://i.ibb.co.com/9k8P02kc/icons8-school-48.png",
+      "organization": "Dhaka International School",
+      "amount": 4500,
+      "dueDate": "2025-06-25T00:00:00.000Z"
+    }
+  ]
+  

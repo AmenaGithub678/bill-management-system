@@ -1,9 +1,14 @@
 import React from 'react';
+import Nav from '../Component/Nav';
 
 const Profile = () => {
     return (
         <div>
-            <p>Profile</p>
+           <header>
+    <nav className='mx-auto my-3'>
+            <Nav/>
+    </nav> 
+  </header>
         </div>
     );
 };

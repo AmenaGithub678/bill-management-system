@@ -7,7 +7,7 @@ import 'swiper/css/navigation';
 import banner1 from '../assets/banner1.jpg';
 import banner2 from '../assets/banner2.jpg';
 import banner3 from '../assets/banner3.jpg';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import Button from '../Ui/Button';
 
 const slides = [
@@ -31,6 +31,12 @@ const slides = [
 
 const Banner = () => {
 
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    navigate('/bills');
+  };
+
     return (
         <div className="w-full h-[500px] relative">
       <Swiper
@@ -44,18 +50,18 @@ const Banner = () => {
         {slides.map((slide, index) => (
           <SwiperSlide key={index}>
             <div className="relative w-full h-full">
-              <img
-                src={slide.image}
-                alt={`Banner ${index + 1}`}
-                className="w-full h-full object-cover"
+   <img
+    src={slide.image}
+    alt={`Banner ${index + 1}`}
+    className="w-full h-full object-cover"
               />
               {/* Overlay */}
-              <div className="absolute top-0 left-0 w-full h-full bg-black/50 flex flex-col justify-center items-start p-10 text-white">
-                <h1 className="mb-4 text-4xl font-bold max-w-3xl">{slide.title}</h1>
-                <p className="mb-6 max-w-2xl text-lg">{slide.text}</p>
-                <Link to="/auth/login">
-                  <Button label="Login" />
-                </Link>
+  <div className="absolute top-0 left-0 w-full h-full bg-black/50 flex flex-col justify-center items-start p-10 text-white">
+    <h1 className="mb-4 text-4xl font-bold max-w-3xl">{slide.title}</h1>
+    <p className="mb-6 max-w-2xl text-lg">{slide.text}</p>
+       <Link to="/auth/login">
+        <Button onClick={handleLogin} label="Login" />
+       </Link>
               </div>
             </div>
           </SwiperSlide>

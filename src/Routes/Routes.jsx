@@ -6,6 +6,7 @@ import AuthLayout from "../Layout/AuthLayout";
 import Login from "../Pages/Login.jsx";
 import Register from "../Pages/Register";
 import Profile from "../Pages/Profile.jsx";
+import BillDetails from "../Pages/BillDetails.jsx";
 
 
 const router = createBrowserRouter([
@@ -16,17 +17,25 @@ const router = createBrowserRouter([
         {
             path: "/",
             Component: Home,
-          },
-          {
-            path: "/bill",
-            Component: Bill,
-          },
-          {
-            path: "/user",
-            Component: Profile, 
-          },
-          
+          }, 
       ],
+    },
+    {
+      path: "/bill",
+      Component: Bill,
+      loader: () => fetch('/payInfo.json')
+    },
+
+    {
+      path: "/bil-details/:id",
+      Component: BillDetails,
+      loader: () => fetch('/payInfo.json')
+      
+    },
+
+    {
+      path: "/user",
+      Component: Profile, 
     },
     {
       path:"/auth",
