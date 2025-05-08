@@ -5,9 +5,9 @@ const BillCard = ({bill}) => {
     console.log(bill)
     const {id,amount,bill_type,icon,organization,dueDate,billIcon} = bill || {}
     return (
-        <div>
-            <div className="bg-[#FFF2C2] text-white rounded-lg shadow-lg p-4 mb-6 flex items-center gap-6">
-            <div className="relative w-28 h-28 flex-shrink-0 bg-white rounded-md overflow-hidden">
+        <div className='mx-8'>
+            <div className="bg-[#FFF2C2] text-white rounded-lg shadow-md px-5 py-4 md:px-5 mb-6 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6">
+            <div className="relative w-24 h-24 bg-white rounded-md overflow-hidden flex-shrink-0 ">
         <img src={icon} alt={organization} className="w-full h-full object-contain" />
         {billIcon && (
           <img
@@ -17,20 +17,20 @@ const BillCard = ({bill}) => {
           />
         )}
       </div>
-  <div className="card-body">
-    
-    <div className='flex justify-around'>
+  <div className="card-body"> 
+    <div className=' flex flex-col md:flex-row lg:flex-row justify-around'>
    <div> 
-    <h2 className="text-black font-semibold text-2xl">{organization}</h2></div>
-    <div className='flex gap-5'>
-    <p className='text-blue-500 font-normal text-xl'> Category:{bill_type}</p>
-    <p className='text-blue-500 font-normal text-xl'>Amount:{amount}</p>
-    <p className='text-blue-500 font-normal text-xl'>Due Date:{dueDate}</p>
+    <h2 className="font-semibold text-xl mb-2">{organization}</h2></div>
+    <div className='flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-4 text-sm sm:text-base text-blue-600'>
+
+    <p className=''> Category:{bill_type}</p>
+    <p className=''>Amount:{amount}</p>
+    <p className=''>Due Date:{dueDate}</p>
     </div>
     
     </div>
     
-    <div className="card-actions justify-end">
+    <div className="card-actions justify-center md:justify-end">
        <Link to={`/bil-details/${id}`}>
       <button className="btn btn-primary">See Details</button>
       </Link>

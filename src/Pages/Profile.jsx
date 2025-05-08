@@ -1,14 +1,15 @@
-import React from 'react';
-import Nav from '../Component/Nav';
+import React, { use } from 'react';
+import { AuthContext } from '../provider/AuthProvider';
+
 
 const Profile = () => {
+    const {user} = use(AuthContext);
     return (
         <div>
-           <header>
-    <nav className='mx-auto my-3'>
-            <Nav/>
-    </nav> 
-  </header>
+    
+  <div className=''>{user && user.email}
+<h1>Profie</h1>
+  </div>
         </div>
     );
 };

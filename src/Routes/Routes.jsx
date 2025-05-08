@@ -1,12 +1,13 @@
 import { createBrowserRouter } from "react-router";
 import HomeLayout from "../Layout/HomeLayout";
 import Home from "../Pages/Home";
-import Bill from "../Pages/Bill";
 import AuthLayout from "../Layout/AuthLayout";
 import Login from "../Pages/Login.jsx";
 import Register from "../Pages/Register";
 import Profile from "../Pages/Profile.jsx";
 import BillDetails from "../Pages/BillDetails.jsx";
+import PrivateRoute from "../provider/PrivateRoute.jsx";
+import Bill from "../Pages/Bill.jsx";
 
 
 const router = createBrowserRouter([
@@ -22,7 +23,9 @@ const router = createBrowserRouter([
     },
     {
       path: "/bill",
-      Component: Bill,
+      element: (<PrivateRoute>
+       <Bill></Bill>
+      </PrivateRoute>),
       loader: () => fetch('/payInfo.json')
     },
 

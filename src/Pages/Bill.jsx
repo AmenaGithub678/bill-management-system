@@ -5,7 +5,7 @@ import BillContainer from '../Component/BillContainer';
 
 const Bill = () => {
   const data = useLoaderData()
-  console.log(data)
+  //console.log(data)
     return (
         <div>
   <header>

@@ -1,8 +1,21 @@
-import React from 'react';
+
 import BillLogo from "../assets/billLogo.png"
 import { Link, NavLink } from 'react-router';
 import Button from '../Ui/Button';
+import { use } from "react";
+import { AuthContext } from '../provider/AuthProvider';
+
 const Nav = () => {
+  const {user,logOut} = use(AuthContext);
+  const  handleLogout=() =>{
+    console.log("user tring to logOut")
+    logOut()
+    .then(() => {
+     alert("you logged out Succefully!!")
+    }).catch((error) => {
+     console.log(error)
+    });
+  }
     return (
         <div>
 <div className='w-full mx-auto'>
@@ -39,20 +52,52 @@ const Nav = () => {
 
 </ul>
 </div>
+
+
 <div className="navbar-end">
-  {/* Auth Buttons */}
   <div className="flex gap-4 items-center">
-                    <Link to="/auth/login">
-                        <Button label="Login" />
-                    </Link>
-                    <Link to="/auth/register">
-                        <Button label="Register" />
-                    </Link>
-                </div>
+    {!user ? (
+      <>
+        <Link to="/auth/login">
+          <Button label="Login" />
+        </Link>
+        <Link to="/auth/register">
+          <Button label="Register" />
+        </Link>
+      </>
+    ) : (
+      <div className="dropdown dropdown-end">
+        <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
+          <div className="w-10 rounded-full">
+            <img
+              alt="User"
+              src={user.photoURL || "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"}
+            />
+          </div>
+        </div>
+        <ul
+          tabIndex={0}
+          className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+        >
+          <li>
+            <span>{user.email || 'User'}</span>
+          </li>
+          <li>
+            <a className="">10,000</a>
+          </li>
+          <li>
+            <button onClick={handleLogout}>Sign Out</button>
+          </li>
+        </ul>
+      </div>
+    )}
+  </div>
+</div>
+
 </div>
 </div>
     </div>
-        </div>
+       
     );
 };
 

@@ -1,7 +1,47 @@
-import React from 'react';
+import React, { use } from 'react';
 import bgImage from "../assets/bgImg.png"
 import { Link } from 'react-router';
+import { AuthContext } from '../provider/AuthProvider';
 const Register = () => {
+  const {createUser,setUser} = use(AuthContext)
+const  handleRegister=(e)=>{
+  e.preventDefault();
+    console.log(e.target);
+    const form = e.target;
+    const name = form.name.value;
+    const photo = form.photo.value;
+    const email = form.email.value;
+    const password = form.password.value;
+
+    if(password.length<6){
+      alert("password must be quaal or grater than 6");
+      return;
+  }
+  if( !/[a-z]/.test(password)){
+    alert("password must  contain at least one lower case letter")
+    return;
+}
+if( !/[A-Z]/.test(password)){
+    alert("password must  contain at least one Upper case letter")
+    return;
+}
+
+    console.log({ name, photo, email, password });
+
+createUser(email,password)
+.then((result) => {
+      // Signed up 
+      const user = result.user;
+       setUser(user);
+    })
+    .catch((error) => {
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      alert(errorMessage);
+    
+    });
+}
+
     return (
       <div className="flex justify-center min-h-screen items-center"
       style={{
@@ -12,7 +52,7 @@ const Register = () => {
       <h2 className="font-semibold text-lg text-center">
          Create Your Account
         </h2>
-        <form  className="card-body">
+<form onSubmit={handleRegister} className="card-body">
           <fieldset className="fieldset">
             {/* Name  */}
             <label className="label">Name</label>

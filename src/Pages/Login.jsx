@@ -1,8 +1,39 @@
-import React from 'react';
+import React, { use } from 'react';
 import bgImage from "../assets/bgImg.png"
-import { Link} from 'react-router';
+import { Link, useNavigate} from 'react-router';
+import { AuthContext } from '../provider/AuthProvider';
+import { useLocation } from 'react-router';
 const Login = () => {
 
+  const {signIn} = use(AuthContext);
+
+  // location
+  const location = useLocation()
+  console.log(location)
+
+  const navigate = useNavigate();
+
+const handleLogin =(e) =>{
+  e.preventDefault();
+  const form = e.target; 
+    const email = form.email.value;
+    const password = form.password.value;
+    console.log({ email, password });
+
+    signIn(email,password)
+    .then((result) => {
+      // Signed in 
+      const user = result.user;
+     console.log(user);
+     navigate(`${location.state ? location.state : "/"}`)
+    })
+    .catch((error) => {
+      console.log(error)
+      const errorCode = error.code;
+      const errorMessage = error.message;
+    });
+  
+};
     return (
 
       
@@ -14,10 +45,10 @@ style={{
 <div className="card bg-gray w-full max-w-lg shrink-0 shadow-2xl">
 <h2 className="font-semibold text-lg text-center">
           Login 
-        </h2>
-            <form className="card-body">
-              <fieldset className="fieldset">
-                 {/* email  */}
+</h2>
+ <form onSubmit={handleLogin} className="card-body">
+      <fieldset className="fieldset">
+   {/* email  */}
      <label className="label">Email</label>
       <input
         name="email"
@@ -50,6 +81,10 @@ style={{
         Register
      </Link>
             </p>
+            <Link to="/"className='mx-auto'>
+            <button className="btn btn-error">Go Back to home</button>
+            </Link>
+           
           </fieldset>
         </form>
           </div>
