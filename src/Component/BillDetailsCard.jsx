@@ -1,6 +1,6 @@
 import React, { use } from 'react';
-import { Link } from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
+import { MdVerified } from "react-icons/md";
 
 
 const BillDetailsCard = ({billDetails}) => {
@@ -14,7 +14,7 @@ const BillDetailsCard = ({billDetails}) => {
     const handlePay = () => {
       const success = payBill(id, amount);  
       if (!success) {
-        alert("Already paid or insufficient balance!");
+        alert("Paid alert (already paid!!!!)");
       } else {
         alert("Bill paid successfully!");
       }
@@ -51,7 +51,13 @@ const BillDetailsCard = ({billDetails}) => {
   className={`btn ${isPaid ? 'btn-success' : 'btn-primary'}`}
   onClick={handlePay}
   disabled={isPaid}>
-  {isPaid ? "Paid" : "Pay Bill"}
+  {isPaid ? (
+                <>
+                  Paid <MdVerified className="inline ml-1 text-green-600 text-xl" />
+                </>
+              ) : (
+                "Pay Bill"
+              )}
 </button>
 </div>
 </div>
