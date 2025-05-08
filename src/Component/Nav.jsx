@@ -6,7 +6,7 @@ import { use } from "react";
 import { AuthContext } from '../provider/AuthProvider';
 
 const Nav = () => {
-  const {user,logOut} = use(AuthContext);
+  const {user,logOut,balance} = use(AuthContext);
   const  handleLogout=() =>{
     console.log("user tring to logOut")
     logOut()
@@ -83,8 +83,10 @@ const Nav = () => {
             <span>{user.email || 'User'}</span>
           </li>
           <li>
-            <a className="">10,000</a>
-          </li>
+      <span>
+    Balance: {balance} Taka
+    </span> 
+    </li>
           <li>
             <button onClick={handleLogout}>Sign Out</button>
           </li>

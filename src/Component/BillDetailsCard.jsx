@@ -1,9 +1,24 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link } from 'react-router';
+import { AuthContext } from '../provider/AuthProvider';
+
 
 const BillDetailsCard = ({billDetails}) => {
     console.log(billDetails)
     const {id,amount,bill_type,icon,organization,dueDate,billIcon} = billDetails || {}
+
+    const { payBill, paidBills } = use(AuthContext);
+
+    const isPaid = paidBills.includes(id);
+
+    const handlePay = () => {
+      const success = payBill(id, amount);  
+      if (!success) {
+        alert("Already paid or insufficient balance!");
+      } else {
+        alert("Bill paid successfully!");
+      }
+    };
 
     return (
         <div>
@@ -32,9 +47,12 @@ const BillDetailsCard = ({billDetails}) => {
 </div>
 
 <div className="card-actions justify-end">
-   <Link>
-  <button className="btn btn-primary">Pay Bill</button>
-  </Link>
+<button
+  className={`btn ${isPaid ? 'btn-success' : 'btn-primary'}`}
+  onClick={handlePay}
+  disabled={isPaid}>
+  {isPaid ? "Paid" : "Pay Bill"}
+</button>
 </div>
 </div>
 </div>

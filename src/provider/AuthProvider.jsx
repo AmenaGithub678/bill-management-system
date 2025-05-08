@@ -6,6 +6,19 @@ import app from '../firebase/firebase.config';
 const auth = getAuth(app);
 const AuthProvider = ({children}) => {
 
+// Balance 
+const [balance, setBalance] = useState(10000); // নতুন: initial balance
+const [paidBills, setPaidBills] = useState([]); // নতুন: paid bill IDs track করতে
+
+const payBill = (billId, amount) => {
+  if (paidBills.includes(billId)) return false; // double payment block
+  if (balance < amount) return false; // insufficient balance
+
+  setBalance(prev => prev - amount); // deduct balance
+  setPaidBills(prev => [...prev, billId]); // track paid bill
+  return true;
+};
+
 const [user, setUser] = useState(null);
 
 // loading
@@ -58,6 +71,9 @@ logOut,
 signIn,
 loading,
 setLoading,
+balance, 
+paidBills, 
+payBill,
 }
     return <AuthContext value={authData}>
        {children}
