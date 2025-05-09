@@ -36,7 +36,8 @@ const Login = () => {
         navigate(location?.state ? location.state : "/")
       })
       .catch((error) => {
-        // console.log(error)
+        
+        
         const errorCode = error.code;
         const errorMessage = error.message;
         toast.error(errorMessage)
