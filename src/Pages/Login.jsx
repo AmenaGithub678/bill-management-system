@@ -3,9 +3,10 @@ import bgImage from "../assets/bgImg.png"
 import { Link, useNavigate} from 'react-router';
 import { AuthContext } from '../provider/AuthProvider';
 import { useLocation } from 'react-router';
+import toast from 'react-hot-toast';
+import { FcGoogle } from "react-icons/fc";
 const Login = () => {
-
-  const {signIn} = use(AuthContext);
+   const {signIn} = use(AuthContext);
 
   // location
   const location = useLocation()
@@ -18,19 +19,21 @@ const handleLogin =(e) =>{
   const form = e.target; 
     const email = form.email.value;
     const password = form.password.value;
-    console.log({ email, password });
+    console.log({ email, password});
 
     signIn(email,password)
     .then((result) => {
       // Signed in 
       const user = result.user;
      console.log(user);
-     navigate(`${location.state ? location.state : "/"}`)
+    //  navigate(`${location.state ? location.state : "/"}`)
+    navigate(location?.state ? location.state : "/")
     })
     .catch((error) => {
       console.log(error)
       const errorCode = error.code;
       const errorMessage = error.message;
+      toast.error(errorMessage)
     });
   
 };
@@ -42,7 +45,7 @@ style={{
   backgroundImage: `url(${bgImage})`,
 }}>
 <div className="hero-content flex-col lg:flex-row-reverse">       
-<div className="card bg-gray w-full max-w-lg shrink-0 shadow-2xl">
+<div className="card w-full max-w-lg shadow-2xl bg-white py-8 px-6 rounded-lg">
 <h2 className="font-semibold text-lg text-center">
           Login 
 </h2>
@@ -61,7 +64,7 @@ style={{
      <label className="label">Password</label>
         <input
           name="password"
-          type="password"
+          type="text"
           className="input"
           placeholder="Password"
           required
@@ -80,12 +83,21 @@ style={{
      <Link className="text-secondary" to="/auth/register">
         Register
      </Link>
-            </p>
-            <Link to="/"className='mx-auto'>
-            <button className="btn btn-error">Go Back to home</button>
-            </Link>
-           
-          </fieldset>
+     </p>
+           {/* google */}
+           <p className='text-center font-semibold'>Or</p>
+                       <div className="mt-1">
+             <button className="btn btn-outline w-full flex items-center justify-center gap-2">
+               <FcGoogle className="text-xl" />
+               Register with Google
+             </button>
+</div>
+
+
+    <Link to="/"className='mx-auto mt-2'>
+     <button className="btn btn-error">Go Back to home</button>
+      </Link>
+      </fieldset>
         </form>
           </div>
         </div>

@@ -1,9 +1,10 @@
-
 import BillLogo from "../assets/billLogo.png"
 import { Link, NavLink } from 'react-router';
 import Button from '../Ui/Button';
 import { use } from "react";
 import { AuthContext } from '../provider/AuthProvider';
+import toast from "react-hot-toast";
+import userIcon from "../assets/user.png";
 
 const Nav = () => {
   const {user,logOut,balance} = use(AuthContext);
@@ -11,7 +12,7 @@ const Nav = () => {
     console.log("user tring to logOut")
     logOut()
     .then(() => {
-     alert("you logged out Succefully!!")
+   toast.success("you logged out Successfully!!")
     }).catch((error) => {
      console.log(error)
     });
@@ -32,8 +33,26 @@ const Nav = () => {
   <li className=' font-semibold text-lg text-[#0F0F0FB3]'>
     <NavLink className={({ isActive})=>  isActive ? 'text-blue-500 font-bold':''}  to='/'
   >Home</NavLink></li>
-  <li className=' font-semibold text-lg text-[#0F0F0FB3]'><NavLink className={({ isActive})=>  isActive ? 'text-blue-500 font-bold':''} to='/bill'>Bill</NavLink></li>
+  <li className=' font-semibold text-lg text-[#0F0F0FB3]'><NavLink className={({ isActive})=>  isActive ? 'text-blue-500 font-bold':''} to='/bill'>Bill</NavLink>
+  
+
+  
+  
+  </li>
   <li className=' font-semibold text-lg text-[#0F0F0FB3]'><NavLink className={({ isActive})=>  isActive ? 'text-blue-500 font-bold':''} to='/user' >Profile</NavLink></li>
+
+  {!user && (
+  <>
+    <li className=' font-semibold text-lg text-[#0F0F0FB3]'>
+      <Link to="/auth/login">Login</Link>
+    </li>
+    <li className=' font-semibold text-lg text-[#0F0F0FB3]'>
+      <Link to="/auth/register">Register</Link>
+    </li>
+  </>
+)}
+
+
   </ul>
 </div>
 
@@ -55,7 +74,7 @@ const Nav = () => {
 
 
 <div className="navbar-end">
-  <div className="flex gap-4 items-center">
+  <div className="hidden lg:flex gap-4 items-center">
     {!user ? (
       <>
         <Link to="/auth/login">
@@ -68,10 +87,13 @@ const Nav = () => {
     ) : (
       <div className="dropdown dropdown-end">
         <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
-          <div className="w-10 rounded-full">
-            <img
+          <div className="w-10 rounded-full bg-pink-600">
+
+
+            <img className="w-12 rounded-full object-cover"
               alt="User"
-              src={user.photoURL || "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"}
+              src={user && user.photoURL ? user.photoURL : userIcon}
+
             />
           </div>
         </div>

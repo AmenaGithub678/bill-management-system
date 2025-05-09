@@ -1,7 +1,7 @@
 import React, { use } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
 import { MdVerified } from "react-icons/md";
-
+import toast from 'react-hot-toast';
 
 const BillDetailsCard = ({billDetails}) => {
     console.log(billDetails)
@@ -16,39 +16,39 @@ const BillDetailsCard = ({billDetails}) => {
       if (!success) {
         alert("Paid alert (already paid!!!!)");
       } else {
-        alert("Bill paid successfully!");
+        toast.success("Bill pay successfully");
       }
     };
 
     return (
-        <div>
-        <div className="bg-[#FFF2C2] text-white rounded-lg shadow-lg p-4 mb-6 flex items-center gap-6">
-        <div className="relative w-28 h-28 flex-shrink-0 bg-white rounded-md overflow-hidden">
+        <div className='px-4 sm:px-6 md:px-8'>
+        <div className="bg-[#FFF2C2] text-white rounded-lg shadow-lg p-4 mb-6 flex flex-col md:flex-row items-center gap-6">
+        <div className="relative w-24 h-24 md:w-28 md:h-28">
     <img src={icon} alt={organization} className="w-full h-full object-contain" />
     {billIcon && (
       <img
         src={billIcon}
         alt="Bill type icon"
-        className="w-7 h-7 absolute bottom-1 right-1 bg-red-500 p-1 rounded-full shadow-md"
+        className="w-6 h-6 md:w-7 md:h-7 absolute bottom-1 right-1"
       />
     )}
   </div>
 <div className="card-body">
 
-<div className='flex justify-around'>
+<div className='flex flex-col md:flex-row lg:flex-row justify-around'>
 <div> 
 <h2 className="text-black font-semibold text-2xl">{organization}</h2></div>
-<div className='flex gap-5'>
-<p className='text-blue-500 font-normal text-xl'> Category:{bill_type}</p>
-<p className='text-blue-500 font-normal text-xl'>Amount:{amount}</p>
-<p className='text-blue-500 font-normal text-xl'>Due Date:{dueDate}</p>
+<div className='flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-4 text-sm sm:text-base text-blue-600'>
+<p className=''> Category:{bill_type}</p>
+<p className=''>Amount:{amount}</p>
+<p className=''>Due Date:{dueDate}</p>
 </div>
 
 </div>
 
-<div className="card-actions justify-end">
+<div className="flex justify-end">
 <button
-  className={`btn ${isPaid ? 'btn-success' : 'btn-primary'}`}
+  className={`btn ${isPaid ? 'btn-success' : 'btn-secondary'}`}
   onClick={handlePay}
   disabled={isPaid}>
   {isPaid ? (

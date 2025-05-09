@@ -6,10 +6,9 @@ import Nav from '../Component/Nav';
 const HomeLayout = () => {
 
     return (
-        <div>
-           
+        <div >
         <header>
-  <nav className='mx-auto my-3'>
+  <nav className='mx-auto'>
                 <Nav/>
             </nav>        
              <Banner />
