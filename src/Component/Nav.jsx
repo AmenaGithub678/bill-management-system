@@ -9,12 +9,12 @@ import userIcon from "../assets/user.png";
 const Nav = () => {
   const {user,logOut,balance} = use(AuthContext);
   const  handleLogout=() =>{
-    console.log("user tring to logOut")
+    // console.log("user tring to logOut")
     logOut()
     .then(() => {
    toast.success("you logged out Successfully!!")
     }).catch((error) => {
-     console.log(error)
+    //  console.log(error)
     });
   }
     return (

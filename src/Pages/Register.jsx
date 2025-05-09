@@ -9,7 +9,7 @@ const Register = () => {
   const {createUser,setUser,updateUser,loginWithGoogle} = use(AuthContext)
 const  handleRegister=(e)=>{
   e.preventDefault();
-    console.log(e.target);
+    // console.log(e.target);
     const form = e.target;
     const name = form.name.value;
     const photo = form.photo.value;
@@ -29,7 +29,7 @@ if( !/[A-Z]/.test(password)){
     return;
 }
 
-    console.log({ name, photo, email, password });
+    // console.log({ name, photo, email, password });
 
 createUser(email,password)
 .then((result) => {

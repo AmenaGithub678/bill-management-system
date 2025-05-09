@@ -25,7 +25,7 @@ const Login = () => {
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
-    console.log({ email, password });
+    // console.log({ email, password });
 
     signIn(email, password)
       .then((result) => {
@@ -36,7 +36,7 @@ const Login = () => {
         navigate(location?.state ? location.state : "/")
       })
       .catch((error) => {
-        console.log(error)
+        // console.log(error)
         const errorCode = error.code;
         const errorMessage = error.message;
         toast.error(errorMessage)

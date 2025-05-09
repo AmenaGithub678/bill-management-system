@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import BillCard from './BillCard';
 
 const BillContainer = ({bills}) => {
-    console.log(bills)
+    // console.log(bills)
 
     const [selectedType, setSelectedType] = useState('all');
     

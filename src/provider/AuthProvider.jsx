@@ -30,7 +30,7 @@ const [user, setUser] = useState(null);
 // loading
 const [loading,setLoading] =useState(true);
 
-console.log(loading,user);
+// console.log(loading,user);
 //google
 const loginWithGoogle =()=>{
     return signInWithPopup(auth,provider)

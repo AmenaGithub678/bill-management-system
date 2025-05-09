@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 
 const BillCard = ({bill}) => {
-    console.log(bill)
+    // console.log(bill)
     const {id,amount,bill_type,icon,organization,dueDate,billIcon} = bill || {}
     return (
         <div className='mx-8'>

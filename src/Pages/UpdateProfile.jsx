@@ -25,7 +25,7 @@ const { user, updateUser, setUser } = use(AuthContext);
          navigate("/user")
       })
       .catch((error) => {
-        console.log(error);
+        // console.log(error);
         toast.error("Failed to update profile");
       });
   };

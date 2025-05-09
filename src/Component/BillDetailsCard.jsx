@@ -4,7 +4,7 @@ import { MdVerified } from "react-icons/md";
 import toast from 'react-hot-toast';
 
 const BillDetailsCard = ({billDetails}) => {
-    console.log(billDetails)
+    // console.log(billDetails)
     const {id,amount,bill_type,icon,organization,dueDate,billIcon} = billDetails || {}
 
     const { payBill, paidBills } = use(AuthContext);
