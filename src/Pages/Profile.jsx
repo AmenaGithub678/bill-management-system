@@ -8,8 +8,10 @@ const Profile = () => {
     const navigate = useNavigate();
 
     const handleUpdateClick = () => {
-      navigate('/update-profile'); 
+      navigate('/updateProfile'); 
     };
+
+    
 
     return (
       <div className='flex justify-center items-center min-h-screen bg-gray-100'>
@@ -35,7 +37,7 @@ const Profile = () => {
         
 
         <div className='text-center'>
-          {/* ✅ Update Button */}
+        
           <button
             onClick={handleUpdateClick}
             className='btn btn-primary w-full mt-6 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition duration-300'

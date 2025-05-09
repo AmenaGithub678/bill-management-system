@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import { FcGoogle } from "react-icons/fc";
 
 const Register = () => {
-  const {createUser,setUser,updateUser} = use(AuthContext)
+  const {createUser,setUser,updateUser,loginWithGoogle} = use(AuthContext)
 const  handleRegister=(e)=>{
   e.preventDefault();
     console.log(e.target);
@@ -50,6 +50,17 @@ createUser(email,password)
       toast.error(errorMessage)
       return;
     });
+}
+
+const handleMygoogle =()=>{
+  loginWithGoogle()
+  .then(()=>{
+toast.success("succefully login!!!")
+  })
+  .catch((error)=>{
+
+  })
+
 }
 
     return (
@@ -117,7 +128,7 @@ createUser(email,password)
             </p>
            <p className='text-center font-semibold'>Or</p>
             <div className="mt-1">
-  <button className="btn btn-outline w-full flex items-center justify-center gap-2">
+  <button onClick={handleMygoogle} className="btn btn-outline w-full flex items-center justify-center gap-2">
     <FcGoogle className="text-xl" />
     Register with Google
   </button>

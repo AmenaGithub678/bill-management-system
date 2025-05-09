@@ -8,6 +8,7 @@ import Profile from "../Pages/Profile.jsx";
 import BillDetails from "../Pages/BillDetails.jsx";
 import PrivateRoute from "../provider/PrivateRoute.jsx";
 import Bill from "../Pages/Bill.jsx";
+import UpdateProfile from "../Pages/UpdateProfile.jsx";
 
 
 const router = createBrowserRouter([
@@ -35,10 +36,13 @@ const router = createBrowserRouter([
       loader: () => fetch('/payInfo.json')
       
     },
-
     {
       path: "/user",
       Component: Profile, 
+    },
+    {
+      path: "/updateProfile",
+      Component: UpdateProfile,
     },
     {
       path:"/auth",

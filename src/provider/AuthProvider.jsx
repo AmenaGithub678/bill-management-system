@@ -1,10 +1,16 @@
 import React, { createContext, useEffect, useState } from 'react';
 export const AuthContext = createContext();
-import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword , signOut,updateProfile } from "firebase/auth";
-import app from '../firebase/firebase.config';
+import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword , signOut,updateProfile, signInWithPopup } from "firebase/auth";
 
-const auth = getAuth(app);
+import {auth} from "../firebase/firebase.config";
+
+import { GoogleAuthProvider } from "firebase/auth";
+
+
+
 const AuthProvider = ({children}) => {
+// google
+    const provider = new GoogleAuthProvider();
 
 // Balance 
 const [balance, setBalance] = useState(10000); 
@@ -25,19 +31,11 @@ const [user, setUser] = useState(null);
 const [loading,setLoading] =useState(true);
 
 console.log(loading,user);
+//google
+const loginWithGoogle =()=>{
+    return signInWithPopup(auth,provider)
+}
 
-
-// observer 
-useEffect(()=>{
-    const unSubscribe = onAuthStateChanged(auth,(currentUser)=>{
-        setUser(currentUser);
-        setLoading(false);
-    });
-    return ()=>{
-        unSubscribe();
-    }
-},
- []);
 // logout
  const logOut = ()=>{
 return signOut(auth);
@@ -60,6 +58,18 @@ return updateProfile(auth.currentUser, updateData)
 }
 
 
+// observer 
+useEffect(()=>{
+    const unSubscribe = onAuthStateChanged(auth,(currentUser)=>{
+        setUser(currentUser);
+        setLoading(false);
+    });
+    return ()=>{
+        unSubscribe();
+    }
+},
+ []);
+
 const authData ={
 user,
 setUser,
@@ -72,6 +82,7 @@ balance,
 paidBills, 
 payBill,
 updateUser,
+loginWithGoogle,
 }
     return <AuthContext value={authData}>
        {children}
