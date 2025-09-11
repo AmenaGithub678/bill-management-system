@@ -100,7 +100,6 @@ sendPasswordResetEmail(auth, email)
                   required
                 />
 
-
                 {/* {error && <p className="text-red-400 text-xs">{error}</p>} */}
 
                 <button type="submit" className="btn btn-neutral mt-4">

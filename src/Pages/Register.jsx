@@ -16,7 +16,7 @@ const  handleRegister=(e)=>{
     const email = form.email.value;
     const password = form.password.value;
 
-    if(password.length<6){
+if(password.length<6){
       toast.error("Password must be equal or greater than 6 characters");
       return;
   }
@@ -31,6 +31,7 @@ if( !/[A-Z]/.test(password)){
 
     // console.log({ name, photo, email, password });
 
+    // REGISTER
 createUser(email,password)
 .then((result) => {
       // Signed up 
@@ -52,6 +53,7 @@ createUser(email,password)
     });
 }
 
+// Google
 const handleMygoogle =()=>{
   loginWithGoogle()
   .then(()=>{

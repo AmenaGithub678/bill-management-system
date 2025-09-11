@@ -2,8 +2,6 @@ import React, { use } from "react";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
-
-
 const UpdateProfile = () => {
 
 const navigate = useNavigate();

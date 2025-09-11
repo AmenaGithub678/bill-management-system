@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 
 const Footer = () => {
     return (
-        <footer className="footer footer-horizontal footer-center bg-base-200 text-base-content rounded p-10">
+<footer className="footer footer-horizontal footer-center bg-base-200 text-base-content rounded p-10">
   <nav className="grid grid-flow-col gap-4">
     <NavLink to="/" className="link link-hover font-semibold text-lg text-[#0F0F0FB3]">Home</NavLink>
     <NavLink to="/bill" className="link link-hover font-semibold text-lg text-[#0F0F0FB3]">Bill</NavLink>

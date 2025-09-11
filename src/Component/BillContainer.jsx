@@ -11,7 +11,6 @@ const BillContainer = ({bills}) => {
       ? bills
       : bills.filter((bill) => bill.bill_type === selectedType);
 
-
     return (
         <div>
            <h1 className='mx-auto my-4 text-center text-lg md:text-4xl  text-[#0F0F0FB3]'>My List Of Bills </h1>

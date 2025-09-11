@@ -7,12 +7,12 @@ const HomeLayout = () => {
 
     return (
         <div >
-        <header>
+<header>
   <nav className='mx-auto'>
-                <Nav/>
-            </nav>        
-             <Banner />
-           </header>
+<Nav/>
+</nav>        
+<Banner />
+</header>
            <main>
             <Outlet></Outlet>
            </main>

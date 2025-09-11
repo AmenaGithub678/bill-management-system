@@ -14,7 +14,6 @@ const Bill = () => {
     </nav> 
   </header>
  
-
  <BillContainer bills={data}></BillContainer>
         </div>
     );

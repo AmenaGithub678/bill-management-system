@@ -9,7 +9,7 @@ const BillDetails = () => {
    
 
 const [billDetails,setBillDetails]=useState({});
-//  console.log(data,id,billDetails);
+
     useEffect(()=>{
  
         const billDetails = data.find(oneBill=> oneBill.id == id);

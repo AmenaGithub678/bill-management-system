@@ -35,9 +35,6 @@ const Nav = () => {
   >Home</NavLink></li>
   <li className=' font-semibold text-lg text-[#0F0F0FB3]'><NavLink className={({ isActive})=>  isActive ? 'text-blue-500 font-bold':''} to='/bill'>Bill</NavLink>
   
-
-  
-  
   </li>
   <li className=' font-semibold text-lg text-[#0F0F0FB3]'><NavLink className={({ isActive})=>  isActive ? 'text-blue-500 font-bold':''} to='/user' >Profile</NavLink></li>
 
@@ -62,6 +59,8 @@ const Nav = () => {
 </h1>
 </a>
 </div>
+
+
 <div className="navbar-center hidden lg:flex">
 <ul className="menu menu-horizontal px-1">
   <li className=' font-semibold text-lg text-[#0F0F0FB3]'><NavLink className={({ isActive})=>  isActive ? 'text-blue-500 font-bold':''}  to='/'
